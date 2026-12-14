@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Schriften selbst gehostet (seit 14.12.2026, vorher Google Fonts) */
+@font-face { font-family: "Nunito"; src: url("/fonts/nunito-latin-wght-normal.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("/fonts/playfair-display-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("/fonts/playfair-display-latin-wght-italic.woff2") format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
+
 @theme {
   --color-cream: #FDF8F2;
   --color-cream2: #FFF9F5;
