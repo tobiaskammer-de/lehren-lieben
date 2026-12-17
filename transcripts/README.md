@@ -33,26 +33,25 @@ Array von Objekten: `topic`, `insight`, `speaker`, `role`
 `tsDisplay` (Zeitmarke verbatim), `category`
 (`Methode`|`Tipp`|`Tool`|`Haltung`|`Fallbeispiel`|`Fortbildung`|`Literatur`).
 
-## Abdeckung (Stand 2026-06-21)
+## Abdeckung (Stand 2026-12-17)
 
-35 Folgen destilliert, 892 Karten — **alle veröffentlichten Folgen beider Podcasts**.
+45 Folgen destilliert, 1.180 Karten — **alle veröffentlichten Folgen beider Podcasts** (die BONUS-Teaser im LBJDW-Feed sind keine eigenen Folgen).
 
-- **Bester Job der Welt:** alle 22 (#1–#20, Minifolge, „Vom Krankenbett ins Klassenzimmer").
-- **Ausgezeichnete Lehrkräfte:** alle 13 (#1–#13).
+- **Bester Job der Welt:** 28 (#1–#20, Minifolge, Krankenbett, Positive Psychologie, ADHS, Rudi Rhode, Beziehungsaufbau, Schule ohne Unterricht, Weihnachtsspecial 2026).
+- **Ausgezeichnete Lehrkräfte:** 17 (#1–#17).
 
-Quellen je Folge: gereinigte **DOCX** (Großteil), **Podigee-VTT** (#4, #18, #19; via `scripts/add_from_podigee_vtt.py`), **Schneide-Bot-SRT** (Krankenbett) und **lokales Whisper** (#5, #7, Minifolge; via `scripts/whisper_to_extracted.py`, aus den Enclosure-MP3s). VTT/SRT/Whisper-Folgen haben keine bzw. nur teilweise Sprecher-Labels — die Zuordnung wurde bei der Destillation aus dem Inhalt erschlossen.
-
-**Noch offen:** nur #14 Werner Fick (Ausgezeichnete) — im DOCX vorhanden, aber noch nicht auf Podigee veröffentlicht, daher bewusst nicht im Live-Corpus.
-
-(Im DOCX liegt zusätzlich #14 Werner Fick — noch nicht auf Podigee veröffentlicht,
-daher bewusst nicht im Live-Corpus.)
+Quellen je Folge (`episode-map.json → source`): gereinigte **DOCX** (Großteil bis Juni 2026), **Podigee-VTT** (#4, #18, #19 und alle LBJDW-Folgen ab Juni 2026 sowie Ausgez. #14/#15; via `scripts/add_from_podigee_vtt.py`), **Schneide-Bot-SRT** (Krankenbett) und **lokales Whisper** (Ausgez. #5, #7, #16, #17, Minifolge; via `scripts/whisper_to_extracted.py`). VTT/SRT/Whisper-Folgen haben keine Sprechernamen — die Zuordnung wird beim Destillieren aus dem Inhalt erschlossen.
 
 ## Neue Folge nachliefern
 
-1. Transkript in die jeweilige Sammel-DOCX (auf dem Desktop) ergänzen.
-2. `python3 scripts/extract_transcripts.py` neu laufen lassen.
-3. Die neue `extracted/<id>.txt` destillieren → `distilled/<id>.json`.
-4. `npm run build:corpus`, dann `corpus.json` committen & pushen.
+Zuständig ist seit 17.12.2026 der Schneide-Bot beim Veröffentlichen einer Folge.
+
+1. Volltext anlegen: Podigee-Transkript per `scripts/add_from_podigee_vtt.py` (Folge in `SPECS` eintragen) oder, wenn keins da ist, Whisper auf die veröffentlichte MP3 und `scripts/whisper_to_extracted.py`. Die Zeiten müssen zur veröffentlichten Fassung passen.
+2. Karten nach `KARTENREGELN.md` schreiben → `distilled/<id>.json`.
+3. `python3 scripts/check_cards.py <id>` — 0 fehlende Zitate.
+4. `npm run build:corpus`, dann Karten, `episode-map.json` und `corpus.json` committen & pushen.
+
+`extract_transcripts.py` (Sammel-DOCX) nur laufen lassen, wenn die DOCX wieder vorliegen: Es überschreibt die DOCX-Folgen und `episode-map.json`.
 
 ## Smartere Suche aktivieren (Embeddings, optional)
 

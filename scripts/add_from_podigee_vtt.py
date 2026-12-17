@@ -25,8 +25,18 @@ FEEDS = {
 
 # Welche Folgen nachziehen. Pro Eintrag: id, show, cls, und ein Matcher
 # (ep-Nummer ODER ein Substring im Titel für unnummerierte Folgen).
+# "num" = Sortierschlüssel; "label" = angezeigte Folgennummer ("" = ohne Nummer,
+# z. B. LBJDW-Folgen ohne "#N" im Titel — die Zahl im Podigee-Link ist dort nur ein Zähler).
 SPECS = [
-    {"id": "ausgez-04", "show": "Ausgezeichnete Lehrkräfte", "cls": "teal", "num": 4},
+    # Nachtrag 17.12.2026 (alle seit 22.06.2026 erschienenen Folgen mit Podigee-Transkript)
+    {"id": "bjdw-positive-psychologie", "show": "Bester Job der Welt", "cls": "amber", "num": 22, "label": "", "title_contains": "POSITIVE PSYCHOLOGIE"},
+    {"id": "bjdw-adhs", "show": "Bester Job der Welt", "cls": "amber", "num": 23, "label": "", "title_contains": "ADHS im Schulsystem"},
+    {"id": "bjdw-rudi-rhode", "show": "Bester Job der Welt", "cls": "amber", "num": 24, "label": "", "title_contains": "Rudi Rhode"},
+    {"id": "bjdw-beziehungsaufbau", "show": "Bester Job der Welt", "cls": "amber", "num": 25, "label": "", "title_contains": "ICH MAG DIESES KIND NICHT"},
+    {"id": "bjdw-schule-ohne-unterricht", "show": "Bester Job der Welt", "cls": "amber", "num": 26, "label": "", "title_contains": "EINE SCHULE OHNE UNTERRICHT"},
+    {"id": "bjdw-weihnachtsspecial-2026", "show": "Bester Job der Welt", "cls": "amber", "num": 27, "label": "", "title_contains": "WAS EIN RITT"},
+    {"id": "ausgez-14", "show": "Ausgezeichnete Lehrkräfte", "cls": "teal", "num": 14, "title_contains": "Werner Fick"},
+    {"id": "ausgez-15", "show": "Ausgezeichnete Lehrkräfte", "cls": "teal", "num": 15, "title_contains": "VOM ICH ZUM DU"},
 ]
 
 
@@ -119,7 +129,7 @@ def main():
         if not info["vtt"]:
             print(f"  [WARN] {spec['id']}: kein VTT im Feed -> übersprungen (nur per Whisper machbar)"); continue
         num = spec.get("num")
-        ep_label = f"#{num}" if num else ""
+        ep_label = spec.get("label", f"#{num}" if num else "")
         title = re.sub(r"^#\s?\d+:\s*", "", info["title"])
         turns = merge_turns(parse_vtt(fetch(info["vtt"]).decode("utf-8", "ignore")))
         n = write_episode(spec["id"], show, ep_label, title, info["url"], turns)

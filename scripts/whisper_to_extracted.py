@@ -15,17 +15,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXTRACTED = os.path.join(ROOT, "transcripts", "extracted")
 MAP_PATH = os.path.join(ROOT, "transcripts", "episode-map.json")
 
-# vtt = Pfad zum lokalen whisper-VTT (in /tmp)
+# vtt = Pfad zum lokalen whisper-VTT (Arbeitskopie, nicht im Repo).
+# Juni 2026: ausgez-05, ausgez-07, bjdw-minifolge (VTTs lagen in /tmp, inzwischen gelöscht).
+W = "/private/tmp/claude-501/s/975649605169/scratchpad/whisper-dal"
 SPECS = [
-    {"id": "bjdw-minifolge", "show": "Bester Job der Welt", "cls": "amber", "ep": "",
-     "num": 17, "title": "Minifolge: Tobis und Alex' erstes Mal!",
-     "url": "https://lehrkraftbesterjobderwelt.podigee.io/17-neue-episode", "vtt": "/tmp/mini.vtt"},
-    {"id": "ausgez-05", "show": "Ausgezeichnete Lehrkräfte", "cls": "teal", "ep": "#5",
-     "num": 5, "title": "Björn Schlese (Teil 2) mit seinen Schülern (Physik und Mathe)",
-     "url": "https://deutschlandsausgezeichnetelaehrkraefte.podigee.io/5-new-episode", "vtt": "/tmp/ausgez-05.vtt"},
-    {"id": "ausgez-07", "show": "Ausgezeichnete Lehrkräfte", "cls": "teal", "ep": "#7",
-     "num": 7, "title": "Tobias Rusteberg - SEK I+II (Französisch und Deutsch)",
-     "url": "https://deutschlandsausgezeichnetelaehrkraefte.podigee.io/7-new-episode", "vtt": "/tmp/ausgez-07.vtt"},
+    # Nachtrag 17.12.2026: DAL-Folgen ohne Podigee-Transkript
+    {"id": "ausgez-16", "show": "Ausgezeichnete Lehrkräfte", "cls": "teal", "ep": "#16",
+     "num": 16, "title": "Steffen Haschler: Mach dich überflüssig! – mit sinnvollen Strukturen gegen Selbstausbeutung",
+     "url": "https://deutschlandsausgezeichnetelaehrkraefte.podigee.io/16-steffen-haschler", "vtt": f"{W}/ausgez-16.vtt"},
+    {"id": "ausgez-17", "show": "Ausgezeichnete Lehrkräfte", "cls": "teal", "ep": "#17",
+     "num": 17, "title": "Fatma Kan: Durchgefallen – und dann ausgezeichnet!",
+     "url": "https://deutschlandsausgezeichnetelaehrkraefte.podigee.io/17-fatma-kan-durchgefallen-und-dann-ausgezeichnet", "vtt": f"{W}/ausgez-17.vtt"},
 ]
 
 
